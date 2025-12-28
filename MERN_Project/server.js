@@ -4,6 +4,7 @@ const cors = require('cors')
 const { authUser } = require('./utils/auth')
 
 const commonRouter = require('./routes/common')
+const studentRouter = require('./routes/student')
 
 const app = express()
 app.use(cors())
@@ -14,6 +15,7 @@ app.use(authUser)
 
 // routes
 app.use('/common', commonRouter)
+app.use('/student', studentRouter)
 
 app.listen(4000, '10.225.162.147', () => {
   console.log('Server running on port 4000')
